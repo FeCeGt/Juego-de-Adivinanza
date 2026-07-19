@@ -1,0 +1,667 @@
+Archvio: Adivinanza.java
+
+import java.util.Scanner;
+import java.util.Random;
+
+public class Adivinanza {
+    public static void main(String[] args) {
+        // Crear objetos para entrada de usuario y números aleatorios
+        Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+        
+        // Generar número aleatorio entre 1 y 10
+        int numeroSecreto = random.nextInt(10) + 1;
+        int intentos = 0;
+        int maxIntentos = 3;
+        boolean acertado = false;
+        
+        System.out.println("🎯 ¡BIENVENIDO AL JUEGO DE ADIVINANZA!");
+        System.out.println("🔢 He pensado un número entre 1 y 10");
+        System.out.println("💡 Tienes " + maxIntentos + " intentos para adivinarlo");
+        System.out.println("➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖");
+        
+        // Bucle principal del juego
+        while (intentos < maxIntentos && !acertado) {
+            System.out.print("\n📝 Intento #" + (intentos + 1) + ": Ingresa un número: ");
+            
+            // Validar que el usuario ingrese un número
+            while (!scanner.hasNextInt()) {
+                System.out.print("❌ Error: Ingresa un número válido: ");
+                scanner.next(); // Limpiar entrada incorrecta
+            }
+            
+            int numeroUsuario = scanner.nextInt();
+            intentos++;
+            
+            // Comparar el número del usuario con el secreto
+            if (numeroUsuario == numeroSecreto) {
+                acertado = true;
+                System.out.println("\n🎉 ¡FELICITACIONES! ¡ADIVINASTE EL NÚMERO!");
+                System.out.println("✅ Lo lograste en " + intentos + " intentos");
+            } else if (numeroUsuario < numeroSecreto) {
+                System.out.println("📈 El número es MAYOR que " + numeroUsuario);
+            } else {
+                System.out.println("📉 El número es MENOR que " + numeroUsuario);
+            }
+            
+            // Mostrar intentos restantes
+            if (!acertado) {
+                int intentosRestantes = maxIntentos - intentos;
+                if (intentosRestantes > 0) {
+                    System.out.println("💪 Te quedan " + intentosRestantes + " intentos");
+                }
+            }
+        }
+        
+        // Mensaje si no acertó
+        if (!acertado) {
+            System.out.println("\n😢 ¡AGOTASTE TUS INTENTOS!");
+            System.out.println("🔍 El número secreto era: " + numeroSecreto);
+        }
+        
+        System.out.println("\n👋 ¡Gracias por jugar!");
+        scanner.close();
+    }
+}
+
+*********************************************************************************
+Archivo: Adivinanza.html
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Adivinanza · Juego interactivo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b2b3f 0%, #1a4b62 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        .game-container {
+            max-width: 620px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+            padding: 2rem 2rem 2.5rem;
+            box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.6), inset 0 1px 3px rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .game-header h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #f7e9b0;
+            text-shadow: 0 4px 0 #7f4f24, 0 8px 12px rgba(0,0,0,0.4);
+            letter-spacing: 1px;
+            word-break: break-word;
+        }
+
+        .game-header .subhead {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem 1.2rem;
+            margin-top: 0.4rem;
+            color: #d4e9f7;
+            font-weight: 500;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 215, 150, 0.2);
+        }
+
+        .subhead span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .divider {
+            border: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f7d9a0, #f0b87b, #f7d9a0, transparent);
+            margin: 1.2rem 0 1.8rem 0;
+            opacity: 0.6;
+        }
+
+        /* área de estado / pista */
+        .status-area {
+            background: #0e2d3b;
+            border-radius: 40px;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 1.8rem;
+            border-left: 5px solid #f3b37e;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.6), 0 6px 12px rgba(0,0,0,0.3);
+            min-height: 6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .status-message {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #f5e9d8;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .status-message .emoji-big {
+            font-size: 2rem;
+        }
+
+        .attempts-badge {
+            background: #1f4d5e;
+            padding: 0.25rem 1.2rem;
+            border-radius: 40px;
+            color: #feeac1;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 0.4rem;
+            display: inline-block;
+            border: 1px solid #f3b37e60;
+            align-self: flex-start;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.8rem 0 1.2rem;
+        }
+
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .input-row label {
+            font-weight: 600;
+            color: #d3e7f0;
+            font-size: 1.2rem;
+            background: #143642;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #5699aa;
+        }
+
+        .input-row input {
+            flex: 2 1 180px;
+            padding: 0.85rem 1.2rem;
+            border-radius: 60px;
+            border: none;
+            background: #fcf3e4;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            color: #1e3d47;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 3px white;
+            transition: 0.2s;
+        }
+
+        .input-row input:focus {
+            outline: 3px solid #f7c77b;
+            background: #fff7eb;
+            transform: scale(1.02);
+        }
+
+        .input-row input:disabled {
+            opacity: 0.5;
+            filter: grayscale(0.5);
+            transform: scale(0.98);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin: 0.5rem 0 0.2rem;
+        }
+
+        .btn {
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.15s ease;
+            background: #e7d6b5;
+            color: #1f3f4a;
+            box-shadow: 0 6px 0 #a3825a, 0 6px 12px rgba(0,0,0,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1 0 auto;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: #f8d99c;
+            color: #1d3a44;
+            box-shadow: 0 6px 0 #b48b4a, 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #ffeaaf;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #b48b4a, 0 8px 18px rgba(0,0,0,0.4);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #b48b4a;
+        }
+
+        .btn-secondary {
+            background: #c0d0d9;
+            box-shadow: 0 6px 0 #7d929b;
+            color: #1d2f38;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #d7e4ec;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            filter: grayscale(0.3);
+            transform: scale(0.96);
+            box-shadow: 0 3px 0 #6b5b44;
+            cursor: not-allowed;
+        }
+
+        .btn-restart {
+            background: #b8d9d0;
+            box-shadow: 0 6px 0 #6e948a;
+            color: #10363f;
+        }
+
+        .btn-restart:hover:not(:disabled) {
+            background: #ceece2;
+        }
+
+        .footer-game {
+            margin-top: 2rem;
+            text-align: center;
+            color: #b3cfdb;
+            font-size: 0.9rem;
+            border-top: 1px dashed #6f919e;
+            padding-top: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .history-box {
+            background: #0b202a;
+            border-radius: 30px;
+            padding: 0.6rem 1rem;
+            margin-top: 1rem;
+            color: #cddde5;
+            font-size: 0.95rem;
+            border: 1px solid #34626f;
+            min-height: 2.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem 0.8rem;
+        }
+
+        .history-tag {
+            background: #183f4b;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-weight: 500;
+            border: 1px solid #5e8d9b;
+        }
+
+        .history-tag.win {
+            background: #2d7542;
+            border-color: #8bc34a;
+        }
+
+        .history-tag.lose {
+            background: #7a3f3f;
+            border-color: #d97a7a;
+        }
+
+        @media (max-width: 480px) {
+            .game-container { padding: 1.5rem; }
+            .game-header h1 { font-size: 2.0rem; }
+            .status-message { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container" role="main">
+    <div class="game-header">
+        <h1>🎯 ADIVINANZA</h1>
+        <div class="subhead">
+            <span>🔢 1 – 10</span>
+            <span>💡 <span id="maxAttemptsDisplay">3</span> intentos</span>
+        </div>
+    </div>
+    <hr class="divider">
+
+    <!-- Área de estado dinámico -->
+    <div class="status-area" id="statusArea">
+        <div class="status-message" id="statusMessage">
+            <span class="emoji-big">🤔</span>
+            <span>Piensa un número del 1 al 10</span>
+        </div>
+        <div class="attempts-badge" id="attemptsBadge">⬇️ Intentos restantes: 3</div>
+    </div>
+
+    <!-- Input + botones -->
+    <div class="input-group">
+        <div class="input-row">
+            <label for="guessInput">📝 Número</label>
+            <input type="number" id="guessInput" min="1" max="10" placeholder="1-10" value="" autofocus>
+        </div>
+        <div class="button-group">
+            <button class="btn btn-primary" id="guessBtn">🔎 Adivinar</button>
+            <button class="btn btn-restart" id="restartBtn">🔄 Nuevo juego</button>
+        </div>
+    </div>
+
+    <!-- Historial de jugadas -->
+    <div class="history-box" id="historyBox">
+        <span style="opacity:0.7;">📋 historial:</span>
+        <span style="opacity:0.5; font-style:italic;" id="historyEmpty">(sin intentos)</span>
+    </div>
+
+    <div class="footer-game">
+        ⚡ importado desde Adivinanza.java · versión web
+    </div>
+</div>
+
+<script>
+    (function() {
+        "use strict";
+
+        // ----- Elementos DOM -----
+        const guessInput = document.getElementById('guessInput');
+        const guessBtn = document.getElementById('guessBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const statusMessage = document.getElementById('statusMessage');
+        const attemptsBadge = document.getElementById('attemptsBadge');
+        const historyBox = document.getElementById('historyBox');
+        const historyEmpty = document.getElementById('historyEmpty');
+        const maxAttemptsDisplay = document.getElementById('maxAttemptsDisplay');
+
+        // ----- Estado del juego (similar a variables en Java) -----
+        let numeroSecreto = 0;
+        let intentos = 0;
+        const maxIntentos = 3;
+        let acertado = false;
+        let gameOver = false;          // para bloquear entrada
+        let historial = [];            // guarda strings tipo "7 ❌" o "3 ✅"
+
+        // ----- Funciones auxiliares -----
+        function generarNumeroSecreto() {
+            return Math.floor(Math.random() * 10) + 1;  // 1..10
+        }
+
+        // Actualiza la interfaz según el estado (mensaje, badge, historial, input)
+        function actualizarUI() {
+            // 1. Mensaje principal y badge
+            let mensaje = '';
+            let emoji = '🤔';
+            let badgeText = '';
+
+            if (acertado) {
+                emoji = '🎉';
+                mensaje = `¡FELICITACIONES! ¡ADIVINASTE EL NÚMERO! (${numeroSecreto})`;
+                badgeText = `✅ Logrado en ${intentos} intento${intentos > 1 ? 's' : ''}`;
+            } else if (gameOver && !acertado) {
+                emoji = '😢';
+                mensaje = `¡AGOTASTE TUS INTENTOS! El número era ${numeroSecreto}`;
+                badgeText = `❌ Sin intentos restantes`;
+            } else {
+                // juego en curso
+                const restantes = maxIntentos - intentos;
+                if (restantes > 0) {
+                    emoji = '💪';
+                    mensaje = `Te quedan ${restantes} intentos`;
+                    badgeText = `⬇️ Intentos restantes: ${restantes}`;
+                } else {
+                    // por si acaso
+                    emoji = '⏳';
+                    mensaje = 'Esperando movimiento...';
+                    badgeText = '⏳ 0 intentos';
+                }
+            }
+
+            // Actualizar el mensaje con emoji y texto
+            statusMessage.innerHTML = `<span class="emoji-big">${emoji}</span><span>${mensaje}</span>`;
+            attemptsBadge.textContent = badgeText;
+
+            // 2. Historial (mostrar último intento, etc.)
+            renderHistorial();
+
+            // 3. Habilitar / deshabilitar input y botón según gameOver o acertado
+            const disabled = gameOver || acertado;
+            guessInput.disabled = disabled;
+            guessBtn.disabled = disabled;
+
+            if (!disabled) {
+                guessInput.focus();
+            }
+
+            // 4. Ajustar placeholder / valor
+            if (disabled) {
+                guessInput.value = '';
+                guessInput.placeholder = 'Juego finalizado';
+            } else {
+                guessInput.placeholder = '1-10';
+            }
+        }
+
+        // Renderiza el historial en el contenedor
+        function renderHistorial() {
+            // Limpiar contenedor (mantener el texto "📋 historial:")
+            historyBox.innerHTML = '<span style="opacity:0.7;">📋 historial:</span>';
+
+            if (historial.length === 0) {
+                const emptySpan = document.createElement('span');
+                emptySpan.style.opacity = '0.5';
+                emptySpan.style.fontStyle = 'italic';
+                emptySpan.textContent = '(sin intentos)';
+                historyBox.appendChild(emptySpan);
+                return;
+            }
+
+            // Mostrar hasta 6 últimos (para no saturar)
+            const items = historial.slice(-6);
+            for (const entry of items) {
+                const tag = document.createElement('span');
+                tag.className = 'history-tag';
+                // entry: { texto: "7 ❌", ganador: false }
+                if (entry.ganador) {
+                    tag.classList.add('win');
+                } else {
+                    tag.classList.add('lose');
+                }
+                tag.textContent = entry.texto;
+                historyBox.appendChild(tag);
+            }
+        }
+
+        // Lógica de adivinar (similar al bucle while del Java)
+        function procesarIntento() {
+            // Validar si ya terminó
+            if (gameOver || acertado) {
+                return;
+            }
+
+            // Leer el número
+            let rawValue = guessInput.value.trim();
+            if (rawValue === '') {
+                // Mensaje rápido sin romper flujo
+                statusMessage.innerHTML = `<span class="emoji-big">⚠️</span><span>Ingresa un número válido</span>`;
+                attemptsBadge.textContent = `⬇️ Intentos restantes: ${maxIntentos - intentos}`;
+                guessInput.value = '';
+                guessInput.focus();
+                return;
+            }
+
+            const numeroUsuario = Number(rawValue);
+            // Validar que sea entero y dentro de rango (1-10)
+            if (!Number.isInteger(numeroUsuario) || numeroUsuario < 1 || numeroUsuario > 10) {
+                statusMessage.innerHTML = `<span class="emoji-big">❌</span><span>Error: ingresa un número entre 1 y 10</span>`;
+                attemptsBadge.textContent = `⬇️ Intentos restantes: ${maxIntentos - intentos}`;
+                guessInput.value = '';
+                guessInput.focus();
+                return;
+            }
+
+            // Incrementar intentos (como en Java)
+            intentos++;
+
+            // Comparar
+            let pista = '';
+            let ganador = false;
+            if (numeroUsuario === numeroSecreto) {
+                acertado = true;
+                ganador = true;
+                pista = `🎉 ¡ADIVINASTE! (${numeroSecreto})`;
+                historial.push({ texto: `${numeroUsuario} ✅`, ganador: true });
+            } else if (numeroUsuario < numeroSecreto) {
+                pista = `📈 El número es MAYOR que ${numeroUsuario}`;
+                historial.push({ texto: `${numeroUsuario} ⬆️`, ganador: false });
+            } else { // numeroUsuario > numeroSecreto
+                pista = `📉 El número es MENOR que ${numeroUsuario}`;
+                historial.push({ texto: `${numeroUsuario} ⬇️`, ganador: false });
+            }
+
+            // Mostrar pista en el área de estado (con emoji)
+            let emojiPista = '';
+            if (acertado) emojiPista = '🎉';
+            else if (numeroUsuario < numeroSecreto) emojiPista = '📈';
+            else emojiPista = '📉';
+
+            // Comprobar si se acabaron los intentos (sin acertar)
+            if (intentos >= maxIntentos && !acertado) {
+                gameOver = true;  // finaliza
+                // Mensaje final se muestra en actualizarUI
+            }
+
+            // Actualizar el mensaje de estado con la pista
+            const restantes = maxIntentos - intentos;
+            let msgPista = pista;
+            if (!acertado && !gameOver) {
+                msgPista = pista + ` (quedan ${restantes} intentos)`;
+            } else if (acertado) {
+                msgPista = `🎉 ¡FELICITACIONES! Lo lograste en ${intentos} intentos`;
+            } else if (gameOver) {
+                msgPista = `😢 Agotaste tus intentos. El número era ${numeroSecreto}`;
+            }
+
+            // Actualizar UI completa
+            actualizarUI();
+
+            // Si no se acabó, limpiar input y foco
+            if (!gameOver && !acertado) {
+                guessInput.value = '';
+                guessInput.focus();
+            } else {
+                guessInput.value = '';
+                guessInput.disabled = true;
+                guessBtn.disabled = true;
+            }
+        }
+
+        // Reiniciar juego (nuevo número, resetear variables)
+        function reiniciarJuego() {
+            numeroSecreto = generarNumeroSecreto();
+            intentos = 0;
+            acertado = false;
+            gameOver = false;
+            historial = [];
+
+            // Limpiar input
+            guessInput.value = '';
+            guessInput.disabled = false;
+            guessBtn.disabled = false;
+            guessInput.focus();
+
+            // Actualizar UI
+            actualizarUI();
+            // Mostrar mensaje inicial
+            statusMessage.innerHTML = `<span class="emoji-big">🔄</span><span>Nuevo número, ¡intenta adivinar!</span>`;
+            attemptsBadge.textContent = `⬇️ Intentos restantes: ${maxIntentos}`;
+            // Y forzar render con historial vacío
+            renderHistorial();
+
+            // console.log('Nuevo número:', numeroSecreto); // (debug)
+        }
+
+        // ----- Inicialización -----
+        function init() {
+            maxAttemptsDisplay.textContent = maxIntentos;
+            numeroSecreto = generarNumeroSecreto();
+            intentos = 0;
+            acertado = false;
+            gameOver = false;
+            historial = [];
+            actualizarUI();
+            guessInput.focus();
+
+            // Event listeners
+            guessBtn.addEventListener('click', procesarIntento);
+
+            restartBtn.addEventListener('click', function() {
+                reiniciarJuego();
+            });
+
+            // Tecla Enter en input
+            guessInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (!guessBtn.disabled) {
+                        procesarIntento();
+                    }
+                }
+            });
+
+            // Validar al perder foco (opcional, pero no obligatorio)
+            // Solo para mejorar experiencia: si escriben algo no numérico, no pasa nada.
+        }
+
+        // Arrancar
+        init();
+    })();
+</script>
+</body>
+</html>
